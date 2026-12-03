@@ -48,3 +48,6 @@
 .breadcrumb a,.breadcrumb span[aria-current]{display:inline-flex;align-items:center;min-height:24px}
 .text-link{min-height:24px}
 .site-footer p a{display:inline-block;padding-block:3px}
+/* Reauditoria de 2026-12-03: links do índice "Nesta página" com 24 px de altura e aviso de rolagem nas tabelas em telas estreitas. */
+.product-content-nav a{display:inline-flex;align-items:center;min-height:24px}
+@media(max-width:700px){.product-table-scroll:before{content:"Deslize para ver a tabela inteira";display:block;padding:8px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);position:sticky;left:0}}

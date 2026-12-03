@@ -123,7 +123,7 @@ if(new Set(pages.map(p=>p.url)).size!==pages.length)throw new Error('URLs duplic
 // ---------------------------------------------------------------------------
 const postalAddress=company.address||company.city?{'@type':'PostalAddress',...(company.address?{streetAddress:company.address}:{}),...(company.city?{addressLocality:company.city}:{}),...(company.state?{addressRegion:company.state}:{}),addressCountry:'BR'}:null;
 const organization={'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:company.name,url:origin+'/',
-  logo:{'@type':'ImageObject',url:origin+A('logo-512.png'),contentUrl:origin+A('logo-512.png'),width:512,height:512},image:ogImage,
+  logo:{'@type':'ImageObject','@id':origin+'/#logo',url:origin+A('logo-512.png'),contentUrl:origin+A('logo-512.png'),width:512,height:512},image:ogImage,
   description:'Óleos e lubrificantes industriais: orientação técnica e pedidos de orçamento.',
   ...(company.email?{email:company.email}:{}),...(company.phone?{telephone:company.phone}:{}),
   ...(postalAddress?{address:postalAddress}:{}),
@@ -131,7 +131,7 @@ const organization={'@context':'https://schema.org','@type':'Organization','@id'
   ...(company.regions.length?{areaServed:company.regions.map(r=>({'@type':'AdministrativeArea',name:r}))}:{}),
   ...(company.sameAs?.length?{sameAs:company.sameAs}:{}),
   ...(company.email||company.phone||company.whatsapp?{contactPoint:[{'@type':'ContactPoint',contactType:'sales',availableLanguage:['pt-BR'],...(company.email?{email:company.email}:{}),...(company.phone||company.whatsapp?{telephone:company.phone||'+'+company.whatsapp}:{})}]}:{})};
-const website={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin,name:company.name,inLanguage:'pt-BR',publisher:{'@id':origin+'/#organization'}};
+const website={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:company.name,inLanguage:'pt-BR',publisher:{'@id':origin+'/#organization'}};
 
 for(const page of pages){
   const crumbs=[['/','Início'],...(page.product?[['/lubrificantes-industriais/','Produtos']]:[]),...(page.parent?[page.parent]:[]),...(page.url!=='/'?[[page.url,page.label]]:[])];
