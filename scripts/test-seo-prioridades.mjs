@@ -25,7 +25,7 @@ for(const slug of slugs){
   assert.deepEqual(faq.mainEntity.map(q=>q.acceptedAnswer.text),expectedAnswers);
 }
 const iso=await fs.readFile('dist/conteudos/como-ler-um-grau-iso-vg/index.html','utf8');
-assert.ok(iso.includes('ISO VG: o que significa e como comparar 32, 46 e 68'));
+assert.ok(iso.includes('ISO VG 32, 46 e 68: faixas de viscosidade a 40 °C'));
 for(const value of ['28,8 a 35,2','41,4 a 50,6','61,2 a 74,8','Posso trocar ISO VG 32 por 46 ou 68?']) assert.ok(iso.includes(value));
 assert.ok(iso.includes('href="/conteudos/din-51524-hl-hlp-hvlp/"'));
 assert.ok(iso.includes(`rel="canonical" href="${origin}/conteudos/como-ler-um-grau-iso-vg/"`));

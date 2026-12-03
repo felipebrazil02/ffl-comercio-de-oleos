@@ -1,10 +1,10 @@
 ---
-title: "NLGI: como ler a consistência de uma graxa"
-description: O que os graus NLGI 000 a 6 medem, por que NLGI 2 é o mais comum e por que consistência não é a mesma coisa que viscosidade.
+title: "Graus NLGI 000 a 6: como ler a consistência da graxa"
+description: O que os graus NLGI medem, por que o NLGI 2 é o mais comum e por que consistência da graxa não é o mesmo que viscosidade do óleo.
 eyebrow: FUNDAMENTOS
 summary: A escala que classifica graxas, e o dado que ela deliberadamente não informa.
 published: 2026-10-06
-updated: 2026-10-15
+updated: 2026-12-02
 indexable: true
 tags: graxas, seleção, viscosidade
 consulted: 2026-10-13

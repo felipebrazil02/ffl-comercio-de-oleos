@@ -1,9 +1,10 @@
 ---
-title: "Quanto de graxa vai no rolamento"
-description: "Excesso de graxa aquece o rolamento e desperdiça produto. Entenda por que a quantidade é um dado de projeto e não uma decisão de improviso."
+title: "Quanto de graxa por rolamento: o risco do excesso"
+description: Excesso de graxa aquece o rolamento e desperdiça produto. Entenda por que a quantidade é dado de projeto e não improviso.
 eyebrow: GRAXAS
 summary: "A quantidade de graxa é definida pelo equipamento e pela rotação, não pelo hábito de quem lubrifica."
 published: 2026-10-17
+updated: 2026-12-02
 tags: graxas, manutenção
 source: SKF — lubrificação de rolamentos e quantidade de graxa | https://evolution.skf.com/us/grease-lubrication-mechanisms-in-rolling-bearing-systems/
 source: NLGI — informação técnica sobre graxas | https://www.nlgi.org/

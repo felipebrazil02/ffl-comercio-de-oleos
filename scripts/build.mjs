@@ -109,6 +109,12 @@ const temasComPagina=new Set(tags.map(t=>t.slug));
 for(const p of posts)p.tagLinks=p.tags.filter(t=>temasComPagina.has(t.slug));
 
 const pages=improveQuoteJourney(enrichCatalog(improveCommercialPages(createPages({company,esc,arrow,button,home,posts,tags,fmtDate}),{company,esc,arrow,button}),{company,esc}),{company,esc,arrow});
+// Títulos e descrições revisados na auditoria de SEO de 2026-12-02, por URL.
+// Ficam em um arquivo próprio porque os metadados comerciais nascem em camadas
+// diferentes (catálogo, seo.mjs, product-search-content.mjs).
+const seoOverrides=JSON.parse(await fs.readFile('data/seo-overrides.json','utf8'));
+for(const page of pages){const o=seoOverrides[page.url];if(o){if(o.title)page.title=o.title;if(o.description)page.description=o.description;}}
+for(const url of Object.keys(seoOverrides))if(!pages.some(p=>p.url===url))throw new Error('seo-overrides.json aponta para URL inexistente: '+url);
 const canIndex=page=>company.publicIndexing&&!page.noindex&&(!page.url.startsWith('/conteudos/')||page.blogIndexable===true);
 if(new Set(pages.map(p=>p.url)).size!==pages.length)throw new Error('URLs duplicadas no catálogo.');
 
@@ -116,8 +122,8 @@ if(new Set(pages.map(p=>p.url)).size!==pages.length)throw new Error('URLs duplic
 // Dados estruturados reaproveitados por todas as páginas.
 // ---------------------------------------------------------------------------
 const postalAddress=company.address||company.city?{'@type':'PostalAddress',...(company.address?{streetAddress:company.address}:{}),...(company.city?{addressLocality:company.city}:{}),...(company.state?{addressRegion:company.state}:{}),addressCountry:'BR'}:null;
-const organization={'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:company.name,url:origin,
-  logo:{'@type':'ImageObject',url:origin+A('logo-512.png'),width:512,height:512},image:ogImage,
+const organization={'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:company.name,url:origin+'/',
+  logo:{'@type':'ImageObject',url:origin+A('logo-512.png'),contentUrl:origin+A('logo-512.png'),width:512,height:512},image:ogImage,
   description:'Óleos e lubrificantes industriais: orientação técnica e pedidos de orçamento.',
   ...(company.email?{email:company.email}:{}),...(company.phone?{telephone:company.phone}:{}),
   ...(postalAddress?{address:postalAddress}:{}),
@@ -133,6 +139,12 @@ for(const page of pages){
   const structured=[organization,...(page.url==='/'?[website]:[]),...(page.url!=='/'&&!page.noindex?[{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([u,n],i)=>({'@type':'ListItem',position:i+1,name:n,item:origin+u}))}]:[])];
   // FAQPage: as mesmas perguntas que aparecem em <details> na home.
   if(page.url==='/')structured.push({'@context':'https://schema.org','@type':'FAQPage','@id':origin+'/#faq',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
+  // Hub de produtos: lista as categorias confirmadas como ItemList.
+  if(page.url==='/lubrificantes-industriais/'){
+    const cats=company.categories.filter(c=>c.confirmed);
+    structured.push({'@context':'https://schema.org','@type':'CollectionPage','@id':origin+page.url+'#collection',url:origin+page.url,name:'Lubrificantes industriais',inLanguage:'pt-BR',about:{'@id':origin+'/#organization'},
+      mainEntity:{'@type':'ItemList',numberOfItems:cats.length,itemListElement:cats.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,url:origin+`/lubrificantes-industriais/${c.slug}/`}))}});
+  }
   // Article: páginas editoriais sob /conteudos/.
   if(page.article){
     const a=page.article;
@@ -236,6 +248,31 @@ const lastmod=page=>{
 const blogNoindexUrls=pages.filter(p=>p.url.startsWith('/conteudos/')&&!canIndex(p)).map(p=>p.url);
 const blogNoindexRules=blogNoindexUrls.flatMap(u=>[u,'  X-Robots-Tag: noindex, nofollow',u+'*','  X-Robots-Tag: noindex, nofollow']);
 await fs.writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexable.map(p=>{const m=lastmod(p);return `<url><loc>${esc(origin+p.url)}</loc>${m?`<lastmod>${m}</lastmod>`:''}</url>`}).join('')}</urlset>`);
+// llms.txt: índice em Markdown das páginas indexáveis, só com títulos e URLs do próprio site.
+const semMarca=t=>t.replace(/\s*[|—]\s*FFL( Lubrificantes)?\s*$/,'');
+const linha=p=>`- [${semMarca(p.title)}](${origin+p.url})`;
+const comerciais=indexable.filter(p=>p.url.startsWith('/lubrificantes-industriais/'));
+const artigos=indexable.filter(p=>p.article);
+await fs.writeFile('dist/llms.txt',`# ${company.name}
+
+> Comércio e distribuição de óleos e lubrificantes industriais em ${company.city}/${company.state}. O catálogo é sob orçamento; a empresa não realiza troca de óleo.
+
+## Produtos
+
+${comerciais.map(linha).join('\n')}
+
+## Conteúdos técnicos
+
+${artigos.map(linha).join('\n')}
+
+## Contato
+
+- [Contato e orçamento](${origin}/contato/)
+- [Atendimento em São Paulo](${origin}/lubrificantes-industriais-em-sao-paulo/)
+- [Política editorial](${origin}/politica-editorial/)
+`);
+// IndexNow: o arquivo com a chave prova a posse do domínio ao Bing e a outros buscadores.
+if(company.indexNowKey){if(!/^[a-f0-9]{8,128}$/.test(company.indexNowKey))throw new Error('indexNowKey inválida.');await fs.writeFile(`dist/${company.indexNowKey}.txt`,company.indexNowKey);}
 await fs.writeFile('dist/robots.txt',`User-agent: *\nAllow: /\n${company.publicIndexing?`\nSitemap: ${origin}/sitemap.xml\n`:'# Ambiente de revisão: todas as páginas têm noindex; nenhum sitemap público é anunciado.\n'}`);
 // Assets com hash no nome podem ser imutáveis; favicon e licenças não têm hash.
 await fs.writeFile('dist/_headers',['/*','  X-Content-Type-Options: nosniff','  Referrer-Policy: strict-origin-when-cross-origin','  Permissions-Policy: camera=(), microphone=(), geolocation=()',...(!company.publicIndexing?['  X-Robots-Tag: noindex, nofollow']:[]),'/404.html','  X-Robots-Tag: noindex','/obrigado/*','  X-Robots-Tag: noindex, nofollow','/privacidade/*','  X-Robots-Tag: noindex, nofollow',...blogNoindexRules,'/assets/*','  Cache-Control: public, max-age=31536000, immutable','/assets/favicon.svg','  Cache-Control: public, max-age=86400'].join(String.fromCharCode(10))+String.fromCharCode(10));
