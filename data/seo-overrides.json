@@ -30,5 +30,85 @@
   "/conteudos/tema/contaminacao/": {
     "title": "Contaminação de lubrificantes: guias técnicos | FFL",
     "description": "Guias sobre contaminação: troca de óleo hidráulico, filtro e razão beta, reservatório, armazenamento de lubrificantes e código ISO 4406."
+  },
+  "/conteudos/tema/cotacao/": {
+    "title": "Cotação de lubrificantes: comparar e estimar volume | FFL",
+    "description": "Guias para cotar: avaliar o óleo hidráulico 68 de outra marca, comparar orçamentos, estimar volume e embalagem e saber o que enviar."
+  },
+  "/conteudos/tema/ensaios/": {
+    "title": "Ensaios de lubrificantes: o que cada resultado informa | FFL",
+    "description": "Como ler ensaios e fichas: bomba de palhetas, quatro esferas, demulsibilidade e espuma, ponto de gota, filtro e análise de óleo, sem extrapolar o número."
+  },
+  "/conteudos/tema/fundamentos/": {
+    "title": "Fundamentos de lubrificação: ZDDP, IV, ISO 4406 | FFL",
+    "description": "Guias de base: aditivo ZDDP, índice de viscosidade, ponto de gota da graxa, código ISO 4406 e ponto de fluidez e de névoa."
+  },
+  "/conteudos/tema/hidraulica/": {
+    "title": "Óleo hidráulico: seleção, troca, filtro e diagnóstico | FFL",
+    "description": "Guias de hidráulica: óleos HM e HV, DIN 51524, troca de óleo, filtro e razão beta, reservatório, vazamento, aquecimento e compra do óleo 68."
+  },
+  "/conteudos/tema/manutencao/": {
+    "title": "Manutenção de lubrificação: graxa, óleo e análise | FFL",
+    "description": "Guias de manutenção: quantidade de graxa no rolamento, troca de óleo hidráulico, reservatório, vazamento, aquecimento e análise de óleo."
+  },
+  "/conteudos/tema/normas/": {
+    "title": "Normas de lubrificantes: DIN 51524, HM, HV e NSF H1 | FFL",
+    "description": "O que normas e classificações dizem: DIN 51524, óleos HM e HV, fluidos de difícil inflamabilidade, NSF H1, ensaio de 4 esferas e bomba de palhetas."
+  },
+  "/conteudos/tema/selecao/": {
+    "title": "Seleção de lubrificantes: guias por aplicação | FFL",
+    "description": "Guias para escolher: graus ISO VG e NLGI, óleo hidráulico, graxas, fluidos de corte, compressor e compatibilidade com vedações."
+  },
+  "/conteudos/tema/usinagem/": {
+    "title": "Usinagem: fluido de corte, espuma, pH e corrosão | FFL",
+    "description": "Guias de fluido de corte: alumínio e inox, concentração e pH, espuma, emulsão separando água, corrosão em ferro fundido e óleo integral."
+  },
+  "/lubrificantes-industriais/": {
+    "title": "Lubrificantes industriais: linhas e consulta | FFL",
+    "description": "Veja as linhas de óleos hidráulicos, graxas, óleos de corte, engrenagens e outras. Informe produto ou aplicação e reúna os dados para pedir cotação."
+  },
+  "/contato/": {
+    "title": "Contato e orçamento de lubrificantes industriais | FFL",
+    "description": "Prepare o pedido de orçamento: informe empresa, produto ou aplicação, quantidade estimada e cidade de destino. Atendimento em Salto/SP e no estado."
+  },
+  "/politica-editorial/": {
+    "title": "Política editorial dos conteúdos técnicos | FFL",
+    "description": "Critérios de pesquisa, revisão técnica, atualização, fontes e correções dos conteúdos técnicos publicados no site, e canal para pedir correções."
+  },
+  "/lubrificantes-industriais/oleos-hidraulicos/oleo-hidraulico-68/": {
+    "title": "Óleo hidráulico 68 AW ISO VG 68: cotação em SP | FFL",
+    "description": "Óleo hidráulico 68 AW mineral, ISO VG 68, com ISO-HM e DIN 51524 parte 2 H-LP declarados na ficha técnica. Solicite cotação em Salto/SP."
+  },
+  "/lubrificantes-industriais/oleos-hidraulicos/oleo-hidraulico-aw-68-220/": {
+    "title": "Óleo hidráulico AW ISO VG 68, 100, 150 e 220 | FFL",
+    "description": "Compare os óleos hidráulicos AW ISO VG 68, 100, 150 e 220, com dados de viscosidade e desempenho declarado na ficha. Consulte a distribuidora em Salto/SP."
+  },
+  "/lubrificantes-industriais/oleos-para-compressores/oleo-para-compressor-de-ar/": {
+    "title": "Óleo para compressor de ar: aplicação e cotação | FFL",
+    "description": "Consulte óleo mineral para compressor de ar de parafuso, palheta ou pistão. Confira a aplicação do HS 150 na ficha e solicite orçamento."
+  },
+  "/lubrificantes-industriais/oleos-de-corte-e-usinagem/oleo-de-corte-emulsionavel/": {
+    "title": "Óleo solúvel emulsionável: usinagem e orçamento | FFL",
+    "description": "Consulte óleo solúvel emulsionável para furação, torneamento e fresagem. Veja aplicações, restrições e dados para cotar o fluido de corte."
+  },
+  "/lubrificantes-industriais/oleos-de-processo-e-especialidades/oleo-isolante-para-transformadores/": {
+    "title": "Óleo isolante para transformadores | FFL Lubrificantes",
+    "description": "Óleo mineral naftênico isolante para transformadores elétricos. Consulte as informações técnicas publicadas e solicite orçamento."
+  },
+  "/lubrificantes-industriais/oleos-de-processo-e-especialidades/oleo-parafinico-de-processo-56/": {
+    "title": "Óleo parafínico de processo 56 | FFL Lubrificantes",
+    "description": "Óleo mineral parafínico de processo para as indústrias de borracha, química e têxtil, tratamento térmico e formulação. Consulte e peça orçamento."
+  },
+  "/lubrificantes-industriais/oleos-de-processo-e-especialidades/oleo-para-limpeza-de-armamentos/": {
+    "title": "Óleo para limpeza de armamentos | FFL Lubrificantes",
+    "description": "Produto para limpeza, lubrificação e proteção de armamentos, preservação de peças metálicas e tratamento de couro. Consulte as informações e peça orçamento."
+  },
+  "/lubrificantes-industriais/graxas-industriais/graxa-de-calcio-para-chassis/": {
+    "title": "Graxa de cálcio para chassis | FFL Lubrificantes",
+    "description": "Graxa de sabão de cálcio para pinos de chassis e mancais de deslizamento, até 70 °C. Há também a versão vermelha. Consulte e peça orçamento."
+  },
+  "/lubrificantes-industriais/graxas-industriais/graxa-grafitada/": {
+    "title": "Graxa grafitada: aplicações, opções e cotação | FFL",
+    "description": "Consulte graxa grafitada com 5%, 10% ou 25% de grafite, para desgaste intenso e contato com água em temperatura moderada. Peça orçamento."
   }
 }
