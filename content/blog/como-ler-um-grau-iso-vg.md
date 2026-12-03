@@ -1,10 +1,10 @@
 ---
-title: ISO VG: o que significa e como comparar 32, 46 e 68
-description: Entenda o significado de ISO VG, compare as faixas de viscosidade dos graus 32, 46 e 68 a 40 °C e saiba por que o grau sozinho não define a troca do óleo.
+title: "ISO VG 32, 46 e 68: faixas de viscosidade a 40 °C"
+description: Veja o que significa ISO VG, as faixas em mm²/s a 40 °C dos graus 32, 46 e 68 e por que o mesmo grau não garante um óleo equivalente.
 eyebrow: FUNDAMENTOS
 summary: Veja o que o grau de viscosidade informa, as diferenças entre 32, 46 e 68 e os cuidados ao comparar óleos industriais.
 published: 2026-09-30
-updated: 2026-11-01
+updated: 2026-12-02
 indexable: true
 tags: seleção, viscosidade
 consulted: 2026-10-13
@@ -14,17 +14,24 @@ source: FUCHS — tabelas e distinção entre classificações SAE | https://www
 
 **ISO VG é a classificação de viscosidade usada para óleos industriais, com referência a 40 °C.** Ela permite comparar graus como 32, 46 e 68, mas não determina sozinha se dois lubrificantes podem ser substituídos entre si. Para isso, também é preciso conferir as especificações e a aplicação exigidas pelo equipamento.
 
-## O que significa ISO VG 46?
+## O que significa ISO VG 32, 46 e 68?
 
-O número de um grau ISO VG representa o **valor nominal central da faixa de viscosidade cinemática a 40 °C**, expresso em mm²/s — a unidade também conhecida como centistokes (cSt). Um ISO VG 46 tem viscosidade nominal de 46 mm²/s a 40 °C.
+O número de um grau ISO VG representa o **valor nominal central da faixa de viscosidade cinemática a 40 °C**, expresso em mm²/s — a unidade também conhecida como centistokes (cSt). Um ISO VG 46 tem viscosidade nominal de 46 mm²/s a 40 °C, e um ISO VG 68, de 68 mm²/s.
 
 Nos graus baixos 2, 3, 5 e 7, a designação é arredondada: os valores centrais são, respectivamente, 2,2; 3,2; 4,6 e 6,8 mm²/s. Consulte a tabela da classificação em vez de calcular a faixa diretamente a partir desses quatro nomes.
 
 A classificação vem da ISO 3448, com faixas de ±10% em torno da viscosidade central. Para os três graus abaixo, esse valor central coincide com o número do grau:
 
-- **ISO VG 32:** de 28,8 a 35,2 mm²/s a 40 °C.
-- **ISO VG 46:** de 41,4 a 50,6 mm²/s a 40 °C.
-- **ISO VG 68:** de 61,2 a 74,8 mm²/s a 40 °C.
+<div class="product-table-scroll" tabindex="0" role="region" aria-label="Faixas de viscosidade dos graus ISO VG 32, 46 e 68">
+<table class="product-technical-table">
+<caption>Faixas de viscosidade cinemática a 40 °C, segundo a ISO 3448.</caption>
+<thead><tr><th scope="col">Grau</th><th scope="col">Valor central</th><th scope="col">Faixa a 40 °C</th></tr></thead>
+<tbody>
+<tr><th scope="row">ISO VG 32</th><td>32 mm²/s</td><td>28,8 a 35,2 mm²/s</td></tr>
+<tr><th scope="row">ISO VG 46</th><td>46 mm²/s</td><td>41,4 a 50,6 mm²/s</td></tr>
+<tr><th scope="row">ISO VG 68</th><td>68 mm²/s</td><td>61,2 a 74,8 mm²/s</td></tr>
+</tbody></table>
+</div>
 
 Dois óleos ISO VG 46 de fabricantes diferentes podem, portanto, ter viscosidades diferentes e ainda assim estar corretos. Se a sua aplicação é sensível a isso, o valor a comparar é o da ficha técnica, não o do rótulo.
 

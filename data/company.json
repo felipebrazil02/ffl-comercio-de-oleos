@@ -11,6 +11,7 @@
   "hours": null,
   "sameAs": [],
   "domain": "https://ffllubrificantes.com.br",
+  "indexNowKey": "a82f7dd5586f9cc5a50fc5425060fd73",
   "history": null,
   "differentials": [],
   "formEndpoint": "netlify",
@@ -133,9 +134,9 @@
     {
       "slug": "oleos-basicos",
       "name": "Óleos básicos",
-      "title": "Óleos básicos | FFL Lubrificantes",
+      "title": "Óleos básicos: Spindle, Neutro Médio e Neutro Pesado | FFL",
       "description": "Óleos básicos disponíveis para consulta, sem aplicação individual detalhada na documentação de origem.",
-      "metaDescription": "Óleos básicos para consulta: Spindle, Neutro Médio e Neutro Pesado. Informe o processo e o requisito técnico para a FFL Lubrificantes avaliar.",
+      "metaDescription": "Óleos básicos Spindle, Neutro Médio e Neutro Pesado para consulta. Informe o processo e o requisito técnico para solicitar cotação.",
       "selection": "A documentação de origem nomeia estes óleos básicos em conjunto, sem indicar aplicação ou viscosidade individual. Para uma consulta, descreva o processo e o requisito técnico pretendido.",
       "faq": [
         {

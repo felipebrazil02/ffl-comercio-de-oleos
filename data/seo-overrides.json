@@ -1,0 +1,34 @@
+{
+  "/lubrificantes-industriais/graxas-industriais/graxa-de-litio-ep/": {
+    "title": "Graxa de lítio EP para rolamentos e prensas | FFL",
+    "description": "Graxa de lítio EP para rolamentos, prensas, britadores, guindastes e máquinas agrícolas, com uso contínuo até 130 °C. Peça orçamento."
+  },
+  "/lubrificantes-industriais/oleos-hidraulicos/oleo-hidraulico-aw-10-46/": {
+    "title": "Óleo hidráulico AW 10, 22, 32 e 46 | FFL",
+    "description": "Linha AW nos graus 10, 22, 32 e 46 para sistemas hidráulicos. Consulte a ficha técnica e confirme a especificação do manual antes de cotar."
+  },
+  "/lubrificantes-industriais/oleos-hidraulicos/oleo-para-ferramentas-pneumaticas/": {
+    "title": "Óleo para ferramentas pneumáticas e perfuratrizes | FFL",
+    "description": "Graus 68, 100 e 220 para marteletes e perfuratrizes de rocha, com indicação hidráulica HLP. Informe equipamento e quantidade e peça cotação."
+  },
+  "/lubrificantes-industriais/oleos-de-processo-e-especialidades/protetivo-anticorrosivo-para-chassis/": {
+    "title": "Protetivo anticorrosivo para chassis e metais | FFL",
+    "description": "Proteção contra corrosão para chassis e superfícies metálicas em ambientes úmidos e litorâneos. Veja a aplicação e solicite cotação."
+  },
+  "/conteudos/tema/viscosidade/": {
+    "title": "Viscosidade: ISO VG, índice de viscosidade e NLGI | FFL",
+    "description": "Guias sobre viscosidade: índice de viscosidade, graus ISO VG, ponto de fluidez e de névoa, e consistência NLGI das graxas."
+  },
+  "/conteudos/tema/diagnostico/": {
+    "title": "Diagnóstico: espuma, emulsão e rolamento quente | FFL",
+    "description": "Guias de diagnóstico: fluido de corte espumando, emulsão separando água e rolamento aquecendo depois de lubrificar. Causas e o que verificar."
+  },
+  "/conteudos/tema/graxas/": {
+    "title": "Graxas industriais: guias de seleção e diagnóstico | FFL",
+    "description": "Guias sobre graxas: NLGI, ponto de gota, graxas EP, de poliureia, complexo de cálcio, grafitada e grau alimentício, além de quantidade no rolamento."
+  },
+  "/conteudos/tema/contaminacao/": {
+    "title": "Contaminação de lubrificantes: guias técnicos | FFL",
+    "description": "Guias sobre contaminação: troca de óleo hidráulico, filtro e razão beta, reservatório, armazenamento de lubrificantes e código ISO 4406."
+  }
+}

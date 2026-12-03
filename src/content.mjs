@@ -1,5 +1,14 @@
 import {productSearchContent} from './product-search-content.mjs';
 
+// Descrição das páginas de tema: lista títulos inteiros enquanto couberem em
+// 155 caracteres, em vez de cortar o texto no meio de uma palavra.
+function temaDescription(nome,titulos){
+  const base=`Guias técnicos da FFL Lubrificantes sobre ${nome}: `;
+  const curtos=[...new Set(titulos.map(t=>t.split(':')[0].trim()))];
+  let lista='';
+  for(const t of curtos){const prox=lista?lista+'; '+t:t;if((base+prox+'.').length>155)break;lista=prox;}
+  return lista?base+lista+'.':`Guias técnicos da FFL Lubrificantes sobre ${nome} em lubrificação industrial.`;
+}
 export function createPages({company,esc,arrow,button,home,posts,tags,fmtDate}) {
   const intro=(label,title,description,actions='')=>`<section class="page-intro"><div class="container"><div class="eyebrow dark">${label}</div><h1>${title}</h1><p>${description}</p>${actions}</div></section>`;
   const commercialDestination=article=>{
@@ -60,7 +69,7 @@ export function createPages({company,esc,arrow,button,home,posts,tags,fmtDate}) 
       const Nome=t.name.charAt(0).toUpperCase()+t.name.slice(1);
       return {url:t.url,label:Nome,parent:['/conteudos/','Conteúdos'],keyword:t.name,blogIndexable:doTema.some(p=>p.indexable===true),
         title:`${Nome}: conteúdos técnicos | FFL Lubrificantes`,
-        description:`Conteúdos técnicos da FFL Lubrificantes sobre ${t.name} em lubrificação industrial: ${doTema.map(p=>p.title).join('; ')}.`.slice(0,157),
+        description:temaDescription(t.name,doTema.map(p=>p.title)),
         content:intro('TEMA',esc(Nome),`${doTema.length} ${doTema.length===1?'publicação':'publicações'} sobre ${esc(t.name)}.`)+`<section class="container section">${tagChips(tags)}<div class="article-grid">${cards(doTema)}</div><div class="editorial-note"><span class="eyebrow dark">SOBRE ESTE TEMA</span><p>Esta página reúne o que já foi publicado sobre ${esc(t.name)}. Para uma consulta específica sobre o seu equipamento, <a href="/contato/#orcamento">prepare uma solicitação</a> com a aplicação e a especificação exigida.</p></div></section>`};
     }),
     {url:'/404.html',label:'Página não encontrada',title:'Página não encontrada | FFL Lubrificantes',description:'O endereço acessado não foi encontrado. Volte ao início ou consulte os produtos da FFL Lubrificantes.',noindex:true,content:`<section class="container error-page"><span class="error-number">404</span><h1>Este caminho não foi encontrado.</h1><p>A página pode ter mudado de endereço. Continue pelos links abaixo.</p><div>${button('Voltar ao início','/','dark-button')}${button('Consultar produtos','/lubrificantes-industriais/','light-outline')}</div></section>`}

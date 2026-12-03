@@ -1,9 +1,10 @@
 ---
-title: "Aditivo antidesgaste: o que o ZDDP faz e onde falha"
-description: O ZDDP é um dos aditivos antidesgaste mais conhecidos. Veja como ele age, por que depende de temperatura e onde o seu efeito encontra limite.
+title: "ZDDP: o que é o aditivo antidesgaste e onde ele falha"
+description: Como o ZDDP protege contra o desgaste, por que depende de temperatura e quais limites e cuidados existem, como com componentes de bronze ou latão.
 eyebrow: FUNDAMENTOS
 summary: "Mais aditivado" não é um critério de escolha: o que define a proteção é a aplicação e a condição de operação.
 published: 2026-10-16
+updated: 2026-12-02
 tags: hidráulica, fundamentos, ensaios
 source: ISO 6743-4:2015 — classificação de lubrificantes da família H | https://www.iso.org/standard/60483.html
 source: ASTM D5185 — determinação de elementos aditivos e metais por ICP | https://www.astm.org/d5185-18.html

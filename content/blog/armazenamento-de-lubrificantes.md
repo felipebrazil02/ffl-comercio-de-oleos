@@ -1,10 +1,10 @@
 ---
-title: "Armazenamento de lubrificantes sem contaminação"
-description: Cuidados com armazenamento, tambores, identificação e filtragem para reduzir a contaminação de óleos e graxas.
+title: "Armazenar lubrificantes: como evitar contaminação"
+description: "Tambores, identificação, filtragem e armazenamento: cuidados para reduzir a contaminação de óleos e graxas na planta."
 eyebrow: BOAS PRÁTICAS
 summary: Prevenir contaminação e tratar um óleo contaminado são tarefas diferentes; nenhuma dispensa a avaliação do produto.
 published: 2026-10-13
-updated: 2026-10-15
+updated: 2026-12-02
 tags: boas práticas, contaminação
 source: Mobil — manuseio e armazenamento de lubrificantes | https://www.mobil.com/lubricants/-/media/project/wep/mobil/mobil-row-us-1/new-pdf/technical-topic---handling-storing-lubricants.pdf
 source: Mobil — filtragem para controle de partículas | https://www.mobil.com/en/lubricants/for-businesses/services/onsite-services/lubrication-filtration
