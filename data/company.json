@@ -4,7 +4,7 @@
   "city": "Salto",
   "state": "SP",
   "regions": ["Estado de São Paulo"],
-  "serviceRegions": ["Sorocaba", "Campinas", "Jundiaí", "Piracicaba"],
+  "serviceRegions": ["Sorocaba", "Campinas", "Jundiaí", "Piracicaba", "São Paulo"],
   "legalName": "FFL Serviços Reversos LTDA",
   "cnpj": "53.161.141/0001-52",
   "brand": "FALUB",
