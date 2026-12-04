@@ -124,11 +124,12 @@ if(new Set(pages.map(p=>p.url)).size!==pages.length)throw new Error('URLs duplic
 const postalAddress=company.address||company.city?{'@type':'PostalAddress',...(company.address?{streetAddress:company.address}:{}),...(company.city?{addressLocality:company.city}:{}),...(company.state?{addressRegion:company.state}:{}),addressCountry:'BR'}:null;
 const organization={'@context':'https://schema.org','@type':'Organization','@id':origin+'/#organization',name:company.name,url:origin+'/',
   logo:{'@type':'ImageObject','@id':origin+'/#logo',url:origin+A('logo-512.png'),contentUrl:origin+A('logo-512.png'),width:512,height:512},image:ogImage,
-  description:'Óleos e lubrificantes industriais: orientação técnica e pedidos de orçamento.',
+  description:'Comércio e distribuição de óleos hidráulicos, graxas e lubrificantes industriais em Salto/SP, com orientação técnica e pedidos de orçamento.',
+  knowsAbout:company.categories.filter(c=>c.confirmed).map(c=>c.name),
   ...(company.email?{email:company.email}:{}),...(company.phone?{telephone:company.phone}:{}),
   ...(postalAddress?{address:postalAddress}:{}),
   ...(company.hours?{openingHours:company.hours}:{}),
-  ...(company.regions.length?{areaServed:company.regions.map(r=>({'@type':'AdministrativeArea',name:r}))}:{}),
+  ...(company.regions.length?{areaServed:company.regions.map(r=>({'@type':'AdministrativeArea',name:r,containedInPlace:{'@type':'Country',name:'Brasil'}}))}:{}),
   ...(company.sameAs?.length?{sameAs:company.sameAs}:{}),
   ...(company.email||company.phone||company.whatsapp?{contactPoint:[{'@type':'ContactPoint',contactType:'sales',availableLanguage:['pt-BR'],...(company.email?{email:company.email}:{}),...(company.phone||company.whatsapp?{telephone:company.phone||'+'+company.whatsapp}:{})}]}:{})};
 const website={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',url:origin+'/',name:company.name,inLanguage:'pt-BR',publisher:{'@id':origin+'/#organization'}};
@@ -144,6 +145,12 @@ for(const page of pages){
     const cats=company.categories.filter(c=>c.confirmed);
     structured.push({'@context':'https://schema.org','@type':'CollectionPage','@id':origin+page.url+'#collection',url:origin+page.url,name:'Lubrificantes industriais',inLanguage:'pt-BR',about:{'@id':origin+'/#organization'},
       mainEntity:{'@type':'ItemList',numberOfItems:cats.length,itemListElement:cats.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,url:origin+`/lubrificantes-industriais/${c.slug}/`}))}});
+  }
+  // Categorias: lista os produtos da linha como ItemList, com os nomes e URLs das próprias páginas.
+  const filhos=pages.filter(p=>p.product&&p.parent?.[0]===page.url&&canIndex(p));
+  if(filhos.length&&/^\/lubrificantes-industriais\/[^/]+\/$/.test(page.url)){
+    structured.push({'@context':'https://schema.org','@type':'CollectionPage','@id':origin+page.url+'#collection',url:origin+page.url,name:page.label,inLanguage:'pt-BR',about:{'@id':origin+'/#organization'},
+      mainEntity:{'@type':'ItemList',numberOfItems:filhos.length,itemListElement:filhos.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.label,url:origin+p.url}))}});
   }
   // Article: páginas editoriais sob /conteudos/.
   if(page.article){
