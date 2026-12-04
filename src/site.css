@@ -51,3 +51,6 @@
 /* Reauditoria de 2026-12-03: links do índice "Nesta página" com 24 px de altura e aviso de rolagem nas tabelas em telas estreitas. */
 .product-content-nav a{display:inline-flex;align-items:center;min-height:24px}
 @media(max-width:700px){.product-table-scroll:before{content:"Deslize para ver a tabela inteira";display:block;padding:8px 12px;font-size:13px;color:var(--muted);border-bottom:1px solid var(--line);position:sticky;left:0}}
+/* Razão social e CNPJ no rodapé: linha própria, discreta. */
+.footer-legal{flex-basis:100%;font-size:12px;opacity:.85}
+.product-brand{margin:0 0 16px}
