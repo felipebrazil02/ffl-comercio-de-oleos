@@ -82,12 +82,13 @@ for(const f of postFiles){
   for(const [,id]of html.matchAll(/<nav class="post-toc"[\s\S]*?<\/nav>/g).next().value?.[0]?.matchAll(/href="#([^"]+)"/g)||[])
     if(!html.includes(`id="${id}"`))errors.push(file+': sumário aponta para âncora inexistente #'+id);
 }
-// O nome do fornecedor não deve aparecer em nada que vá ao ar.
-const PROIBIDO=/falub/i;
+// A marca dos produtos pode ser citada (autorizado pelo responsável em 2026-12-04).
+// Continuam fora do ar o site, os contatos e os arquivos do fabricante.
+const PROIBIDO=/falub\.com|@falub/i;
 for(const route of routes){
   const file=route.url==='/404.html'?'dist/404.html':path.join('dist',route.url,'index.html');
   const html=await fs.readFile(file,'utf8');
-  if(PROIBIDO.test(html))errors.push(file+': contém o nome do fornecedor');
+  if(PROIBIDO.test(html))errors.push(file+': contém site ou contato do fabricante');
 }
 for(const extra of ['dist/sitemap.xml','dist/robots.txt','dist/conteudos/feed.xml'])
   if(PROIBIDO.test(await fs.readFile(extra,'utf8')))errors.push(extra+': contém o nome do fornecedor');
